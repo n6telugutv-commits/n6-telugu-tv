@@ -1,0 +1,24 @@
+
+workflows:
+  n6-android:
+    name: N6 TELUGU TV APK
+    max_build_duration: 60
+    instance_type: linux_x2
+    environment:
+      flutter: stable
+    scripts:
+      - name: Prepare Flutter project
+        script: |
+          mkdir -p lib/screens
+          cp main.dart lib/main.dart
+          cp home_screen.dart lib/screens/home_screen.dart
+          cp article_screen.dart lib/screens/article_screen.dart
+          cp reporter_login_screen.dart lib/screens/reporter_login_screen.dart
+          cp assets/app_icon/n6_telugu_tv_logo.png assets/app_icon/n6_app_icon.png
+          flutter create --platforms=android --project-name n6_telugu_tv .
+      - name: Get packages
+        script: flutter pub get
+      - name: Build APK
+        script: flutter build apk --release
+    artifacts:
+      - build/app/outputs/flutter-apk/app-release.apk
